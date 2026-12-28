@@ -1,0 +1,29 @@
+# Macchina di base di ToolMotion, senza modello: solo griffe e utensile, con corse larghe per non limitare il
+# programma. Unità: mm, gradi, mm/min. G54 della macchina = faccia delle griffe sull'asse del mandrino: lo zero
+# macchina (G28) è 300 mm fuori dall'asse e 800 mm davanti alle griffe.
+formato = "toolmotion-macchina"
+versione = 1
+tipo = "tornio"
+nome = "Tornio senza modello"
+descrizione = "Solo autocentrante e utensile, senza i limiti di una macchina vera. Con asse C per le lavorazioni motorizzate."
+controllo = "Fanuc"
+struttura = "lathe-slant"
+g54 = [-300, 0, -800]
+
+[assi]
+X = { min = -400, max = 700, rapido = 30000 }
+Z = { min = -1000, max = 2200, rapido = 30000 }
+C = { min = -360, max = 360, continuo = true, rapido = 36000 }
+
+[mandrino]
+giri_max = 6000
+potenza = 15
+
+[torretta]
+posizioni = 12
+tempo = 0.5
+
+[autocentrante]
+numero = 3
+diametro = 250
+altezza = 50

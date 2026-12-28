@@ -1,0 +1,1 @@
+{"kind":"removeNumbers","input":{"args":[["N10 G0 X0","N20 G1 X1","G2"]]},"output":["G0 X0","G1 X1","G2"]}

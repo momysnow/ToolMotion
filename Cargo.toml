@@ -1,0 +1,86 @@
+[package]
+name = "toolmotion"
+version = "0.4.0"
+edition = "2024"
+publish = false
+description = "ToolMotion: editor e simulatore di programmi NC (fresatura e tornitura), con la scena 3D di Solidcraft"
+license = "Apache-2.0"
+
+# L'app e i suoi crate condividono Cargo.lock e le patch di egui.
+[workspace]
+members = ["crates/*"]
+# Solidcraft ha i suoi workspace (radice, solidcore, vendor/egui): non entra nel nostro.
+exclude = ["third_party"]
+
+[dependencies]
+tm-nc = { path = "crates/nc" }
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit", "clipboard"] }
+# Solo per le sue feature: su Linux danno alla finestra il nome che la lega all'icona del lanciatore (con quelle di eframe
+# servirebbe anche egui_glow, che non c'è in third_party).
+egui-winit = { version = "0.37", default-features = false, features = ["wayland", "x11"] }
+egui = "0.37"
+serde = { version = "1", features = ["derive"] }
+# preserve_order: le preferenze per programma tengono l'ordine di inserimento (le più vecchie escono per prime).
+serde_json = { version = "1", features = ["preserve_order"] }
+egui-wgpu = "0.37"
+wgpu = { version = "30", default-features = false, features = ["std", "wgsl"] }
+# Le icone SVG di ToolMotion (stessa versione di Solidcraft, così il grafo resta uno).
+resvg = { version = "0.50", default-features = false }
+# La scena 3D di Solidcraft (MIT OR Apache-2.0): solo i crate che servono, copiati in third_party/solidcraft
+# (commit di partenza e modifiche nel suo README).
+# Le maglie e i vettori che la scena di Solidcraft disegna (solidcore, nello stesso repository).
+cad-mesh = { path = "third_party/solidcraft/solidcore/crates/cad-mesh" }
+cad-values = { path = "third_party/solidcraft/solidcore/crates/cad-values" }
+# PNG: miniature, icona della finestra, TM_SHOT. Già nel grafo tramite Solidcraft.
+image = { version = "0.25", default-features = false, features = ["png"] }
+solidcraft-viewport = { path = "third_party/solidcraft/crates/viewport" }
+solidcraft-viewport-gpu = { path = "third_party/solidcraft/crates/viewport-gpu" }
+solidcraft-viewport-egui = { path = "third_party/solidcraft/crates/viewport-egui" }
+# Lettura dei modelli STEP: l'adattatore di Solidcraft al kernel solidcore (B-rep, STEP, tessellazione).
+solidcraft-kernel-solidcore = { path = "third_party/solidcraft/crates/kernel-solidcore" }
+# Già nel grafo: la superficie esatta di una faccia, per misurare quanto i triangoli se ne scostano.
+solidcraft-geom = { path = "third_party/solidcraft/crates/geom" }
+solidcore-ops = { path = "third_party/solidcraft/solidcore/crates/solidcore-ops" }
+# Booleane su mesh per la simulazione del grezzo: porting in Rust di Manifold (Apache-2.0), come il motore C++.
+manifold-rust = { version = "0.19.8", features = ["parallel"] }
+# Già nel grafo con manifold-rust: lo stesso pool di thread per i solidi delle passate.
+rayon = "1.12"
+rfd = "0.18.0"
+# Gli appunti per la voce Incolla del menu (la stessa versione di egui-winit, già nel grafo).
+arboard = { version = "3.7", default-features = false }
+
+# La barra dei menu di macOS (la stessa versione del ui-kit di Solidcraft).
+[target.'cfg(target_os = "macos")'.dependencies]
+muda = { version = "0.21.2", default-features = false }
+# Priorità dei thread del calcolo e RAM installata (già nel grafo).
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# Priorità dei thread del calcolo, risparmio energetico e RAM installata (già nel grafo con winit e wgpu).
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_SystemInformation", "Win32_System_Threading"] }
+
+
+[dev-dependencies]
+# Lo stesso naga di wgpu (già nel grafo): convalida lo shader del grezzo nei test, senza GPU.
+naga = { version = "30", features = ["wgsl-in"] }
+
+# Solidcraft compila con la sua copia di egui (vendor/egui) e di winit: senza le stesse patch
+# esisterebbero due egui che non si parlano.
+[patch.crates-io]
+ecolor = { path = "third_party/solidcraft/vendor/egui/crates/ecolor" }
+eframe = { path = "third_party/solidcraft/vendor/egui/crates/eframe" }
+egui = { path = "third_party/solidcraft/vendor/egui/crates/egui" }
+egui-wgpu = { path = "third_party/solidcraft/vendor/egui/crates/egui-wgpu" }
+egui-winit = { path = "third_party/solidcraft/vendor/egui/crates/egui-winit" }
+emath = { path = "third_party/solidcraft/vendor/egui/crates/emath" }
+epaint = { path = "third_party/solidcraft/vendor/egui/crates/epaint" }
+epaint_default_fonts = { path = "third_party/solidcraft/vendor/egui/crates/epaint_default_fonts" }
+winit = { path = "third_party/solidcraft/vendor/winit" }
+
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+strip = true

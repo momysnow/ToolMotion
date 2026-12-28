@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<!-- Tornio verticale a montante singolo, piattaforma Ø800 a 4 griffe, traversa mobile, solo assi. Modello generico, generato da genera_macchine.py con SolidCraft. -->
+<!-- Unita SI (m, rad, kg, N). Tutti i giunti a 0 = home. Masse e inerzie STIMATE (corpi pieni x 7200 kg/m3). -->
+<!-- Frame mondo = frame del progetto: Z in alto, fronte macchina verso -Y, X a destra. -->
+<robot name="tornio_verticale">
+  <link name="world"/>
+  <joint name="world_fixed" type="fixed"><parent link="world"/><child link="base_link"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="base_link">
+    <inertial><origin xyz="-0.000000 0.451716 0.788240" rpy="0 0 0"/><mass value="14167.144"/>
+      <inertia ixx="11041" ixy="2.7201e-09" ixz="-3.4614e-09" iyy="8434.3" iyz="-3011.4" izz="5754"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_0.stl"/></geometry><material name="base_link_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_1.stl"/></geometry><material name="base_link_1"><color rgba="0.541 0.573 0.612 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_2.stl"/></geometry><material name="base_link_2"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_3.stl"/></geometry><material name="base_link_3"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_4.stl"/></geometry><material name="base_link_4"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_5.stl"/></geometry><material name="base_link_5"><color rgba="0.451 0.482 0.525 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_6.stl"/></geometry><material name="base_link_6"><color rgba="0.302 0.337 0.38 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_7.stl"/></geometry><material name="base_link_7"><color rgba="0.784 0.196 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_8.stl"/></geometry><material name="base_link_8"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+  </link>
+  <link name="table">
+    <inertial><origin xyz="0.000000 -0.000000 -0.066057" rpy="0 0 0"/><mass value="523.567"/>
+      <inertia ixx="22.222" ixy="-9.5627e-16" ixz="9.8966e-16" iyy="22.222" iyz="-9.8401e-15" izz="42.3"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/table_0.stl"/></geometry><material name="table_0"><color rgba="0.635 0.659 0.686 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/table_1.stl"/></geometry><material name="table_1"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/table_2.stl"/></geometry><material name="table_2"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+  </link>
+  <link name="jaws">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/jaws_0.stl"/></geometry><material name="jaws_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+  </link>
+  <!-- Griffe: ToolMotion le nasconde quando disegna le sue, chiuse sul diametro di presa del setup -->
+  <joint name="jaws_fixed" type="fixed"><parent link="table"/><child link="jaws"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 0 1"/></joint>
+  <link name="crossrail">
+    <inertial><origin xyz="0.252588 0.443811 1.910000" rpy="0 0 0"/><mass value="1148.610"/>
+      <inertia ixx="22.835" ixy="2.0678" ixz="-2.3553e-09" iyy="198.73" iyz="-6.4688e-10" izz="204.59"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/crossrail_0.stl"/></geometry><material name="crossrail_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/crossrail_1.stl"/></geometry><material name="crossrail_1"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/crossrail_2.stl"/></geometry><material name="crossrail_2"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/crossrail_3.stl"/></geometry><material name="crossrail_3"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/crossrail_4.stl"/></geometry><material name="crossrail_4"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/crossrail_5.stl"/></geometry><material name="crossrail_5"><color rgba="0.784 0.196 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/crossrail_6.stl"/></geometry><material name="crossrail_6"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/crossrail_7.stl"/></geometry><material name="crossrail_7"><color rgba="0.29 0.408 0.549 1.0"/></material></visual>
+  </link>
+  <link name="x_saddle">
+    <inertial><origin xyz="0.300000 0.171107 1.933121" rpy="0 0 0"/><mass value="85.847"/>
+      <inertia ixx="1.3605" ixy="-3.713e-10" ixz="-9.0067e-10" iyy="1.9193" iyz="0.0021974" izz="0.77719"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_saddle_0.stl"/></geometry><material name="x_saddle_0"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_saddle_1.stl"/></geometry><material name="x_saddle_1"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_saddle_2.stl"/></geometry><material name="x_saddle_2"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_saddle_3.stl"/></geometry><material name="x_saddle_3"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_saddle_4.stl"/></geometry><material name="x_saddle_4"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+  </link>
+  <link name="z_ram">
+    <inertial><origin xyz="0.300000 0.006976 1.946929" rpy="0 0 0"/><mass value="166.767"/>
+      <inertia ixx="17.881" ixy="-4.8789e-17" ixz="-2.498e-14" iyy="17.813" iyz="-0.19552" izz="0.59058"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_ram_0.stl"/></geometry><material name="z_ram_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_ram_1.stl"/></geometry><material name="z_ram_1"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_ram_2.stl"/></geometry><material name="z_ram_2"><color rgba="0.396 0.439 0.49 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_ram_3.stl"/></geometry><material name="z_ram_3"><color rgba="0.302 0.337 0.38 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_ram_4.stl"/></geometry><material name="z_ram_4"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_ram_5.stl"/></geometry><material name="z_ram_5"><color rgba="0.784 0.196 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_ram_6.stl"/></geometry><material name="z_ram_6"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_ram_7.stl"/></geometry><material name="z_ram_7"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+  </link>
+  <!-- Traversa: posizionamento in altezza -->
+  <joint name="w_axis" type="prismatic"><parent link="base_link"/><child link="crossrail"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.3" upper="0.2" effort="30000" velocity="0.05"/></joint>
+  <!-- X: carrello sulla traversa. Raggio = 300 + q mm -->
+  <joint name="x_axis" type="prismatic"><parent link="crossrail"/><child link="x_saddle"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.4" upper="0.3" effort="15000" velocity="0.3"/></joint>
+  <!-- Z: slittone, +q in alto. Z = +q -->
+  <joint name="z_axis" type="prismatic"><parent link="x_saddle"/><child link="z_ram"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.4" upper="0.0" effort="20000" velocity="0.3"/></joint>
+  <!-- Piattaforma (mandrino) -->
+  <joint name="spindle" type="continuous"><parent link="base_link"/><child link="table"/>
+    <origin xyz="0.000000 0.000000 0.760000" rpy="0 0 0"/><axis xyz="0 0 1"/><limit effort="3000" velocity="50"/></joint>
+  <!-- Punta utensile di riferimento -->
+  <link name="tool_tip"/>
+  <joint name="tool_tip_fixed" type="fixed"><parent link="z_ram"/><child link="tool_tip"/><origin xyz="0.300000 0.000000 1.280000" rpy="0 0 0"/></joint>
+  <!-- Attacco assiale: il centro della sede in fondo allo slittone, da 42 a 102 mm sopra la punta -->
+  <link name="axial_mount"/>
+  <joint name="axial_mount_fixed" type="fixed"><parent link="z_ram"/><child link="axial_mount"/><origin xyz="0.300000 0.000000 1.352000" rpy="0 0 0"/></joint>
+  <!-- Centro della piattaforma -->
+  <link name="table_top"/>
+  <joint name="table_top_fixed" type="fixed"><parent link="table"/><child link="table_top"/><origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/></joint>
+  <!-- Faccia delle griffe (100 mm sopra la piattaforma): lo zero pezzo proposto -->
+  <link name="jaw_face"/>
+  <joint name="jaw_face_fixed" type="fixed"><parent link="table"/><child link="jaw_face"/><origin xyz="0.000000 0.000000 0.100000" rpy="0 0 0"/></joint>
+</robot>

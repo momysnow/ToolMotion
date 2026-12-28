@@ -1,0 +1,1 @@
+{"kind":"detectLanguage","input":{"args":["%\nO1\n(T1 D=10 CR=1 - BULL)\n(TRANSITION)\nG0 G5001 X0\nM30\n%","a.nc"]},"output":{"language":"iso","flavor":"generic","reason":"G-code ISO"}}

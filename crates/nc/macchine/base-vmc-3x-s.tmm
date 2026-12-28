@@ -1,0 +1,28 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro verticale 3 assi · compatto"
+descrizione = "Modello generico. Copialo nelle tue macchine e imposta corse e dati reali."
+controllo = "Fanuc"
+struttura = "vertical"
+g54 = [0, 0, -330]
+
+[assi]
+X = { min = -300, max = 300, rapido = 36000 }
+Y = { min = -200, max = 200, rapido = 36000 }
+Z = { min = -450, max = 0, rapido = 30000 }
+
+[mandrino]
+giri_min = 100
+giri_max = 12000
+potenza = 11
+cono = "BT40"
+
+[cambio_utensile]
+tasche = 20
+tempo = 2.5
+
+[tavola]
+x = 800
+y = 400
+carico = 400

@@ -1,0 +1,1 @@
+{"kind":"importLibraryJson","input":{"args":["{\"format\":\"altro\",\"version\":1}",{"libraries":[{"id":"my-tools","name":"I miei utensili"}],"tools":[]}]},"output":{"throws":"File non riconosciuto: serve un export libreria ToolMotion (.json)"}}

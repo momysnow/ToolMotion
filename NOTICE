@@ -1,0 +1,31 @@
+ToolMotion
+Copyright 2026 The ToolMotion contributors
+
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+Third-party material bundled in this repository (each keeps its own licence):
+
+- third_party/solidcraft: parts of SolidCraft (https://github.com/tangency-labs/solidcraft),
+  MIT OR Apache-2.0. The SolidCraft name, logo and icon artwork are NOT part of this
+  repository and are not licensed to you (see third_party/solidcraft/LICENSE-BRAND).
+  Changes made by ToolMotion are described in third_party/solidcraft/README.md.
+- third_party/solidcraft/solidcore: a Rust port of SMLib and SM_API from USD BRep,
+  Copyright (c) 2020-2026 NVIDIA CORPORATION & AFFILIATES, Apache-2.0
+  (third_party/solidcraft/solidcore/LICENSE and NOTICE).
+- third_party/solidcraft/vendor/egui and vendor/winit: egui (MIT OR Apache-2.0) and winit
+  (Apache-2.0), with the fonts of egui's default font set (Ubuntu Font Licence, SIL OFL 1.1, MIT, Bitstream Vera).
+- third_party/solidcraft/crates/viewport-gpu: parts derive from google/model-viewer, KhronosGroup
+  glTF-Sample-Renderer and ToneMapping, and google/filament (Apache-2.0); see
+  third_party/solidcraft/ATTRIBUTION.md.
+- testdata/plate_100_holes.step, and the files in step-conformance under
+  third_party/solidcraft/crates/kernel-solidcore/embedded: from
+  https://github.com/dan335/step-conformance (CC0-1.0).
+- testdata/rod_doubled_edge.step: from the SolidCraft tests (MIT OR Apache-2.0).
+
+Rust dependencies are listed in Cargo.lock; their licences are collected in
+ThirdPartyNotices.txt, which the release packages include.
+
+"Haas", "Fanuc", "Heidenhain", "Siemens Sinumerik", "Mazak", "Okuma" and other controller or
+machine names appear only to name the G-code dialects the program reads. They are trademarks of
+their owners; ToolMotion is not affiliated with or endorsed by them. The machine models in
+crates/nc/macchine are generic models made for this project and do not reproduce any real machine.

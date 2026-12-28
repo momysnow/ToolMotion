@@ -1,0 +1,1 @@
+{"kind":"renumber","input":{"args":[["N5 G0 X0","G1 X1"],{"start":100,"step":5}]},"output":["N100 G0 X0","N105 G1 X1"]}

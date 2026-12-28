@@ -1,0 +1,3 @@
+# Il runtime C di Microsoft dentro l'eseguibile: senza, su un PC che non ha VCRUNTIME140.dll l'app non parte.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

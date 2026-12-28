@@ -1,0 +1,1 @@
+{"kind":"renumber","input":{"args":[["%","O1000","G0 X0","","(commento)","G1 X1"],{"start":10,"step":10}]},"output":["%","O1000","N10 G0 X0","","(commento)","N20 G1 X1"]}

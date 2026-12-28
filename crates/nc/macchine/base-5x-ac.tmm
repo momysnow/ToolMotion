@@ -1,0 +1,30 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro 5 assi · tavola basculante A/C"
+descrizione = "Trunnion A/C. Centro di rotazione da misurare sulla macchina reale."
+controllo = "Heidenhain TNC"
+struttura = "vertical"
+g54 = [0, 0, -300]
+
+[assi]
+X = { min = -325, max = 325, rapido = 42000 }
+Y = { min = -275, max = 275, rapido = 42000 }
+Z = { min = -480, max = 0, rapido = 42000 }
+A = { min = -120, max = 30, rapido = 9000, centro = [0, 0, -150], su = "tavola" }
+C = { min = -360, max = 360, rapido = 18000, continuo = true, centro = [0, 0, 0], su = "tavola" }
+
+[mandrino]
+giri_min = 50
+giri_max = 18000
+potenza = 25
+cono = "HSK-A63"
+
+[cambio_utensile]
+tasche = 40
+tempo = 4
+
+[tavola]
+x = 500
+y = 500
+carico = 300

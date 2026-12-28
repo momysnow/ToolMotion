@@ -1,0 +1,16 @@
+[package]
+name = "tm-nc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Lettura dei programmi NC di ToolMotion: ISO, Siemens, Heidenhain, utensili, macchine, grezzo"
+license = "Apache-2.0"
+
+[dependencies]
+regex = "1"
+libm = "0.2"
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive", "rc"] }
+# float_roundtrip: lettura esatta dei decimali (i casi dorati confrontano al limite delle tolleranze).
+serde_json = { version = "1", features = ["float_roundtrip"] }
+toml = { version = "1", default-features = false, features = ["parse", "serde"] }

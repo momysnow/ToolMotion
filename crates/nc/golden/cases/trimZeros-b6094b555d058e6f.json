@@ -1,0 +1,1 @@
+{"kind":"trimZeros","input":{"args":[["X10.000"],{"keepDot":false}]},"output":["X10"]}

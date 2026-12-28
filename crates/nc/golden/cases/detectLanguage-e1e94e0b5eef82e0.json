@@ -1,0 +1,1 @@
+{"kind":"detectLanguage","input":{"args":["G0 X0","a.nc","siemens"]},"output":{"language":"siemens","flavor":"generic","reason":"scelto nel setup"}}

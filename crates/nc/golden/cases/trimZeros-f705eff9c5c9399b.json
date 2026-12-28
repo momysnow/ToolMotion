@@ -1,0 +1,1 @@
+{"kind":"trimZeros","input":{"args":[["X10.000 Y-0.500 Z1.250"]]},"output":["X10. Y-0.5 Z1.25"]}

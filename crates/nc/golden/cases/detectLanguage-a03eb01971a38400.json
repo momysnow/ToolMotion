@@ -1,0 +1,1 @@
+{"kind":"detectLanguage","input":{"args":["0 BEGIN PGM A MM\n1 L X+0 R0 FMAX"]},"output":{"language":"heidenhain","flavor":"generic","reason":"blocchi BEGIN PGM / L / TOOL CALL"}}

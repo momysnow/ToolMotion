@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<!-- Centro verticale 5 assi a montante mobile, tavola basculante A/C, struttura completa. Modello generico, generato da genera_macchine.py con SolidCraft. -->
+<!-- Unita SI (m, rad, kg, N). Tutti i giunti a 0 = home. Masse e inerzie STIMATE (corpi pieni x 7200 kg/m3). -->
+<!-- Frame mondo = frame del progetto: Z in alto, fronte macchina verso -Y, X a destra. -->
+<robot name="fresa_5assi_ac">
+  <link name="world"/>
+  <joint name="world_fixed" type="fixed"><parent link="world"/><child link="base_link"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="base_link">
+    <inertial><origin xyz="0.161987 0.239959 0.373688" rpy="0 0 0"/><mass value="12483.779"/>
+      <inertia ixx="3807.1" ixy="-787.66" ixz="370.9" iyy="7556.6" iyz="17.107" izz="9534.8"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_0.stl"/></geometry><material name="base_link_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_1.stl"/></geometry><material name="base_link_1"><color rgba="0.541 0.573 0.612 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_2.stl"/></geometry><material name="base_link_2"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_3.stl"/></geometry><material name="base_link_3"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_4.stl"/></geometry><material name="base_link_4"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_5.stl"/></geometry><material name="base_link_5"><color rgba="0.451 0.482 0.525 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_6.stl"/></geometry><material name="base_link_6"><color rgba="0.302 0.337 0.38 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_7.stl"/></geometry><material name="base_link_7"><color rgba="0.784 0.196 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_8.stl"/></geometry><material name="base_link_8"><color rgba="0.396 0.439 0.49 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_9.stl"/></geometry><material name="base_link_9"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+  </link>
+  <link name="enclosure">
+    <inertial><origin xyz="-0.069636 1.064761 1.318768" rpy="0 0 0"/><mass value="13053.666"/>
+      <inertia ixx="17917" ixy="-686.68" ixz="-7.5051" iyy="14127" iyz="1816.9" izz="16637"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_0.stl"/></geometry><material name="enclosure_0"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_1.stl"/></geometry><material name="enclosure_1"><color rgba="0.902 0.91 0.922 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_2.stl"/></geometry><material name="enclosure_2"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_3.stl"/></geometry><material name="enclosure_3"><color rgba="0.784 0.196 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_4.stl"/></geometry><material name="enclosure_4"><color rgba="0.878 0.714 0.165 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_5.stl"/></geometry><material name="enclosure_5"><color rgba="0.235 0.604 0.294 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_6.stl"/></geometry><material name="enclosure_6"><color rgba="0.624 0.816 0.91 0.3"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_7.stl"/></geometry><material name="enclosure_7"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/enclosure_8.stl"/></geometry><material name="enclosure_8"><color rgba="0.604 0.627 0.659 1.0"/></material></visual>
+  </link>
+  <link name="x_carriage">
+    <inertial><origin xyz="0.000812 0.685032 1.400706" rpy="0 0 0"/><mass value="2547.366"/>
+      <inertia ixx="546.42" ixy="-0.082792" ixz="-1.1909" iyy="512.94" iyz="6.6764" izz="148.68"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_carriage_0.stl"/></geometry><material name="x_carriage_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_carriage_1.stl"/></geometry><material name="x_carriage_1"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_carriage_2.stl"/></geometry><material name="x_carriage_2"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_carriage_3.stl"/></geometry><material name="x_carriage_3"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_carriage_4.stl"/></geometry><material name="x_carriage_4"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_carriage_5.stl"/></geometry><material name="x_carriage_5"><color rgba="0.29 0.408 0.549 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_carriage_6.stl"/></geometry><material name="x_carriage_6"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+  </link>
+  <link name="y_ram">
+    <inertial><origin xyz="0.003593 0.477538 2.208264" rpy="0 0 0"/><mass value="1044.564"/>
+      <inertia ixx="143.87" ixy="0.38072" ixz="0.67018" iyy="42.298" iyz="-19.487" izz="135.64"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/y_ram_0.stl"/></geometry><material name="y_ram_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/y_ram_1.stl"/></geometry><material name="y_ram_1"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/y_ram_2.stl"/></geometry><material name="y_ram_2"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/y_ram_3.stl"/></geometry><material name="y_ram_3"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/y_ram_4.stl"/></geometry><material name="y_ram_4"><color rgba="0.784 0.196 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/y_ram_5.stl"/></geometry><material name="y_ram_5"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/y_ram_6.stl"/></geometry><material name="y_ram_6"><color rgba="0.29 0.408 0.549 1.0"/></material></visual>
+  </link>
+  <link name="spindle_head">
+    <inertial><origin xyz="0.005979 -0.148629 1.994017" rpy="0 0 0"/><mass value="420.686"/>
+      <inertia ixx="37.61" ixy="-0.36536" ixz="-0.62453" iyy="38.966" iyz="-0.33223" izz="4.8876"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_head_0.stl"/></geometry><material name="spindle_head_0"><color rgba="0.302 0.337 0.38 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_head_1.stl"/></geometry><material name="spindle_head_1"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_head_2.stl"/></geometry><material name="spindle_head_2"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_head_3.stl"/></geometry><material name="spindle_head_3"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_head_4.stl"/></geometry><material name="spindle_head_4"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_head_5.stl"/></geometry><material name="spindle_head_5"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_head_6.stl"/></geometry><material name="spindle_head_6"><color rgba="0.396 0.439 0.49 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_head_7.stl"/></geometry><material name="spindle_head_7"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+  </link>
+  <link name="cradle">
+    <inertial><origin xyz="0.000000 0.000000 -0.152678" rpy="0 0 0"/><mass value="288.662"/>
+      <inertia ixx="4.7089" ixy="3.9188e-09" ixz="5.1948e-09" iyy="16.285" iyz="-5.2521e-10" izz="17.627"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/cradle_0.stl"/></geometry><material name="cradle_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/cradle_1.stl"/></geometry><material name="cradle_1"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/cradle_2.stl"/></geometry><material name="cradle_2"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+  </link>
+  <link name="platter">
+    <inertial><origin xyz="0.000016 0.000000 -0.066063" rpy="0 0 0"/><mass value="124.708"/>
+      <inertia ixx="1.3949" ixy="-9.3026e-06" ixz="-1.2392e-05" iyy="1.3762" iyz="-4.2987e-07" izz="2.5236"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/platter_0.stl"/></geometry><material name="platter_0"><color rgba="0.635 0.659 0.686 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/platter_1.stl"/></geometry><material name="platter_1"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/platter_2.stl"/></geometry><material name="platter_2"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+  </link>
+  <link name="door_l">
+    <inertial><origin xyz="-0.245564 -0.916913 1.502863" rpy="0 0 0"/><mass value="68.298"/>
+      <inertia ixx="9.7559" ixy="0.013262" ixz="-0.0021622" iyy="11.634" iyz="0.0004453" izz="1.8883"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/door_l_0.stl"/></geometry><material name="door_l_0"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/door_l_1.stl"/></geometry><material name="door_l_1"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/door_l_2.stl"/></geometry><material name="door_l_2"><color rgba="0.902 0.91 0.922 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/door_l_3.stl"/></geometry><material name="door_l_3"><color rgba="0.624 0.816 0.91 0.3"/></material></visual>
+  </link>
+  <link name="door_r">
+    <inertial><origin xyz="0.245544 -0.916913 1.502863" rpy="0 0 0"/><mass value="68.298"/>
+      <inertia ixx="9.7559" ixy="-0.013323" ixz="0.0021721" iyy="11.635" iyz="0.0004453" izz="1.8889"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/door_r_0.stl"/></geometry><material name="door_r_0"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/door_r_1.stl"/></geometry><material name="door_r_1"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/door_r_2.stl"/></geometry><material name="door_r_2"><color rgba="0.902 0.91 0.922 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/door_r_3.stl"/></geometry><material name="door_r_3"><color rgba="0.624 0.816 0.91 0.3"/></material></visual>
+  </link>
+  <link name="magazine">
+    <inertial><origin xyz="-0.000000 -0.000000 -0.019720" rpy="0 0 0"/><mass value="24.257"/>
+      <inertia ixx="0.37097" ixy="3.536e-09" ixz="-3.6417e-10" iyy="0.37097" iyz="-3.1624e-10" izz="0.73977"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_0.stl"/></geometry><material name="magazine_0"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_1.stl"/></geometry><material name="magazine_1"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_2.stl"/></geometry><material name="magazine_2"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_3.stl"/></geometry><material name="magazine_3"><color rgba="0.878 0.714 0.165 1.0"/></material></visual>
+  </link>
+  <link name="magazine_tools">
+    <inertial><origin xyz="-0.013528 -0.000000 -0.023914" rpy="0 0 0"/><mass value="29.431"/>
+      <inertia ixx="1.2457" ixy="1.2928e-08" ixz="0.0011952" iyy="1.1288" iyz="-5.4516e-09" izz="2.312"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_tools_0.stl"/></geometry><material name="magazine_tools_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_tools_1.stl"/></geometry><material name="magazine_tools_1"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_tools_2.stl"/></geometry><material name="magazine_tools_2"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+  </link>
+  <link name="magazine_carriage">
+    <inertial><origin xyz="-1.216493 0.002679 1.522944" rpy="0 0 0"/><mass value="70.584"/>
+      <inertia ixx="1.6297" ixy="0.82573" ixz="0.18434" iyy="1.6803" iyz="-0.23328" izz="2.3628"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_carriage_0.stl"/></geometry><material name="magazine_carriage_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_carriage_1.stl"/></geometry><material name="magazine_carriage_1"><color rgba="0.302 0.337 0.38 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_carriage_2.stl"/></geometry><material name="magazine_carriage_2"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_carriage_3.stl"/></geometry><material name="magazine_carriage_3"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_carriage_4.stl"/></geometry><material name="magazine_carriage_4"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_carriage_5.stl"/></geometry><material name="magazine_carriage_5"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_carriage_6.stl"/></geometry><material name="magazine_carriage_6"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/magazine_carriage_7.stl"/></geometry><material name="magazine_carriage_7"><color rgba="0.29 0.408 0.549 1.0"/></material></visual>
+  </link>
+  <!-- Carenatura: un corpo a parte, che ToolMotion può disegnare trasparente -->
+  <joint name="enclosure_fixed" type="fixed"><parent link="base_link"/><child link="enclosure"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="0 0 1"/><limit effort="10000" velocity="0.5"/></joint>
+  <!-- Porta: +q apre -->
+  <joint name="door_left" type="prismatic"><parent link="base_link"/><child link="door_l"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="-1 0 0"/><limit lower="0.0" upper="0.48" effort="200" velocity="0.5"/></joint>
+  <!-- Porta: +q apre -->
+  <joint name="door_right" type="prismatic"><parent link="base_link"/><child link="door_r"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="0.0" upper="0.48" effort="200" velocity="0.5"/></joint>
+  <!-- Slitta del magazzino: accosta il disco al mandrino -->
+  <joint name="magazine_slide" type="prismatic"><parent link="base_link"/><child link="magazine_carriage"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="0.0" upper="0.49" effort="2000" velocity="0.5"/></joint>
+  <!-- Magazzino: 18° per posto -->
+  <joint name="magazine_index" type="continuous"><parent link="magazine_carriage"/><child link="magazine"/>
+    <origin xyz="-1.120000 -0.150000 1.365000" rpy="0 0 0"/><axis xyz="0 0 1"/><limit effort="50" velocity="1.5"/></joint>
+  <!-- Utensili generici: un corpo a parte, che ToolMotion sostituisce con quelli del programma -->
+  <joint name="magazine_tools_fixed" type="fixed"><parent link="magazine"/><child link="magazine_tools"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="0 0 1"/><limit effort="10000" velocity="0.5"/></joint>
+  <!-- X: montante, +q a destra. X = +q -->
+  <joint name="x_axis" type="prismatic"><parent link="base_link"/><child link="x_carriage"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.35" upper="0.35" effort="15000" velocity="0.5"/></joint>
+  <!-- Y: slittone, +q verso il fondo. Y = +q -->
+  <joint name="y_axis" type="prismatic"><parent link="x_carriage"/><child link="y_ram"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="-0.25" upper="0.25" effort="15000" velocity="0.5"/></joint>
+  <!-- Z: testa, +q in alto. Z = +q -->
+  <joint name="z_axis" type="prismatic"><parent link="y_ram"/><child link="spindle_head"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="0 0 1"/><limit lower="-0.35" upper="0.0" effort="18000" velocity="0.5"/></joint>
+  <!-- A: culla, ruota attorno a -X (ISO, tavola) -->
+  <joint name="a_axis" type="revolute"><parent link="base_link"/><child link="cradle"/>
+    <origin xyz="0.000000 -0.150000 0.980000" rpy="0 0 0"/><axis xyz="-1 0 0"/><limit lower="-1.9198621771937625" upper="1.9198621771937625" effort="3000" velocity="1.0"/></joint>
+  <!-- C: piatto, ruota attorno a -Z (ISO, tavola) -->
+  <joint name="c_axis" type="continuous"><parent link="cradle"/><child link="platter"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="0 0 -1"/><limit effort="2000" velocity="1.5"/></joint>
+  <!-- Posto 1 del magazzino: dove sta il naso quando prende l'utensile -->
+  <link name="magazine_pocket"/>
+  <joint name="magazine_pocket_fixed" type="fixed"><parent link="magazine"/><child link="magazine_pocket"/><origin xyz="0.280000 0.000000 0.000000" rpy="0 0 0"/></joint>
+  <!-- Naso mandrino: riferimento lunghezza utensile -->
+  <link name="spindle_nose"/>
+  <joint name="spindle_nose_fixed" type="fixed"><parent link="spindle_head"/><child link="spindle_nose"/><origin xyz="0.000000 -0.150000 1.410000" rpy="0 0 0"/></joint>
+  <!-- Centro del piano del piatto, sull'asse A -->
+  <link name="table_top"/>
+  <joint name="table_top_fixed" type="fixed"><parent link="platter"/><child link="table_top"/><origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/></joint>
+</robot>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>ToolMotion icon</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1f27"/>
+      <stop offset="1" stop-color="#0d0f14"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(1.27)">
+    <path d="M83.69 -80.19 A53 53 0 0 1 114.85 15.68 A35 35 0 0 0 102.13 54.82 A53 53 0 0 1 20.57 114.07 A35 35 0 0 0 -20.57 114.07 A53 53 0 0 1 -102.13 54.82 A35 35 0 0 0 -114.85 15.68 A53 53 0 0 1 -83.69 -80.19 A35 35 0 0 0 -50.41 -104.38 A53 53 0 0 1 1.33 -140.98" fill="none" stroke="#f2f4f8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="83.69" cy="-80.19" r="40" fill="#ff7a1a"/>
+    <circle cx="83.69" cy="-80.19" r="14" fill="#1b1f27"/>
+  </g>
+</svg>

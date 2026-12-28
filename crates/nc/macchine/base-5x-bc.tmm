@@ -1,0 +1,30 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro 5 assi · testa B / tavola C"
+descrizione = "Testa basculante B e tavola rotante C. Modello generico."
+controllo = "Siemens Sinumerik"
+struttura = "vertical"
+g54 = [0, 0, -380]
+
+[assi]
+X = { min = -400, max = 400, rapido = 50000 }
+Y = { min = -350, max = 350, rapido = 50000 }
+Z = { min = -550, max = 0, rapido = 50000 }
+B = { min = -5, max = 110, rapido = 7200, centro = [0, 0, 160], su = "testa" }
+C = { min = -360, max = 360, rapido = 18000, continuo = true, centro = [0, 0, 0], su = "tavola" }
+
+[mandrino]
+giri_min = 50
+giri_max = 20000
+potenza = 30
+cono = "HSK-A63"
+
+[cambio_utensile]
+tasche = 60
+tempo = 5
+
+[tavola]
+x = 650
+y = 650
+carico = 600

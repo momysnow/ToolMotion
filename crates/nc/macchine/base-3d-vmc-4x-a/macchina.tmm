@@ -1,0 +1,47 @@
+# Macchina ToolMotion generica: collegamento assi CNC ↔ giunti dell'URDF. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro verticale 4 assi · divisore A · 3D"
+descrizione = "Verticale a C con tavola a croce 1700 x 400, divisore A, contropunta e magazzino a ombrello 16 posti. Modello generico."
+controllo = "Fanuc"
+struttura = "vertical"
+urdf = "fresa_verticale_4assi_a.urdf"
+
+[riferimenti]
+naso = "spindle_nose"
+pezzo = "table_top"
+# per i programmi che non usano il divisore: il centro della zona libera della tavola
+piano = "table_plane"
+
+# Quota macchina = segno × giunto (mm). +1 mm porta il naso di +1 mm rispetto al pezzo.
+[assi]
+X = { giunto = "x_axis", segno = -1, rapido = 36000 }
+Y = { giunto = "y_axis", segno = -1, rapido = 36000 }
+Z = { giunto = "z_axis", segno = 1, rapido = 36000 }
+A = { giunto = "a_axis", segno = 1 }
+
+[mandrino]
+giri_max = 12000
+potenza = 11
+cono = "BT40"
+
+[cambio_utensile]
+tasche = 16
+tempo = 5
+
+[cambio_utensile.magazzino]
+giunto = "magazine_index"
+posto = "magazine_pocket"
+cambio = { Z = -110 }
+sfilo = 110
+slitta = { giunto = "magazine_slide", corsa = 250 }
+utensili = "magazine_tools"
+
+[tavola]
+x = 1700
+y = 400
+carico = 500
+
+[collisioni]
+utensile = ["spindle_head"]
+pezzo = ["table", "a_rotor", "saddle", "base_link"]

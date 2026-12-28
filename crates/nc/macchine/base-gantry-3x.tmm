@@ -1,0 +1,28 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Portale 3 assi · grande"
+descrizione = "Portale per stampi e piastre di grandi dimensioni. Modello generico."
+controllo = "Siemens Sinumerik"
+struttura = "gantry"
+g54 = [1500, 1000, -600]
+
+[assi]
+X = { min = 0, max = 3000, rapido = 30000 }
+Y = { min = 0, max = 2000, rapido = 30000 }
+Z = { min = -800, max = 0, rapido = 20000 }
+
+[mandrino]
+giri_min = 50
+giri_max = 10000
+potenza = 37
+cono = "SK50"
+
+[cambio_utensile]
+tasche = 40
+tempo = 6
+
+[tavola]
+x = 3200
+y = 2000
+carico = 8000

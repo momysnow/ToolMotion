@@ -1,0 +1,29 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro verticale 4 assi · tavola A"
+descrizione = "Divisore sull’asse X. Modello generico da completare con i dati reali."
+controllo = "Fanuc"
+struttura = "vertical"
+g54 = [0, 0, -300]
+
+[assi]
+X = { min = -400, max = 400, rapido = 36000 }
+Y = { min = -250, max = 250, rapido = 36000 }
+Z = { min = -500, max = 0, rapido = 30000 }
+A = { min = -360, max = 360, rapido = 18000, continuo = true, centro = [0, 0, 0], su = "tavola" }
+
+[mandrino]
+giri_min = 100
+giri_max = 12000
+potenza = 15
+cono = "BT40"
+
+[cambio_utensile]
+tasche = 24
+tempo = 2.5
+
+[tavola]
+x = 1000
+y = 500
+carico = 500

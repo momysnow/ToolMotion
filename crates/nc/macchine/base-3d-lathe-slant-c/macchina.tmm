@@ -1,0 +1,50 @@
+# Macchina ToolMotion generica: collegamento assi CNC ↔ giunti dell'URDF. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+tipo = "tornio"
+nome = "Tornio inclinato con asse C · 3D"
+descrizione = "Bancale inclinato a 45°, torretta a disco a 12 stazioni con utensili motorizzati, mandrino usabile come asse C. Modello generico."
+controllo = "Haas NGC"
+struttura = "lathe-slant"
+urdf = "tornio_inclinato_asse_c.urdf"
+
+# naso: la punta dell'utensile in posizione di lavoro, sul piano della punta dei bareni (80 mm davanti al disco): così
+# la torretta non arriva sull'autocentrante prima dell'utensile; a fine corsa Z la punta è a 25 mm dalle griffe. pezzo:
+# la faccia delle griffe (50 mm davanti all'autocentrante), sull'asse del mandrino, lo zero pezzo proposto.
+[riferimenti]
+naso = "tool_tip"
+pezzo = "spindle_face"
+
+# Quota macchina = segno × giunto (mm, gradi; la X è sul raggio). +X allontana la punta dall'asse del mandrino (la
+# slitta corre sul piano a 45°: +giunto la avvicina), +Z dall'autocentrante. C è il mandrino fermo in posizione, per gli
+# utensili motorizzati.
+[assi]
+X = { giunto = "x_axis", segno = -1 }
+Z = { giunto = "z_axis", segno = 1 }
+C = { giunto = "c_axis", segno = -1 }
+
+[mandrino]
+giunto = "c_axis"
+giri_max = 4000
+potenza = 15
+
+# attacco_assiale: la faccia della stazione in lavoro sul bordo del disco, dove il programma disegna i blocchi che
+# tengono gli utensili (l'utensile assiale passa 52 mm sotto quella faccia). giunto: gira il disco, a 0 la stazione 1 è
+# in lavoro; la T del programma (T0505: stazione 5) lo porta alla sua stazione.
+[torretta]
+posizioni = 12
+tempo = 0.5
+attacco_assiale = "axial_mount"
+giunto = "turret_index"
+
+# Autocentrante: l'app nasconde le griffe del modello (corpo «jaws») e disegna le sue, chiuse sul diametro di presa
+# del setup. altezza: dalla faccia dell'autocentrante a quella delle griffe.
+[autocentrante]
+griffe = "jaws"
+numero = 3
+diametro = 250
+altezza = 50
+
+[collisioni]
+utensile = ["turret", "x_slide", "z_carriage"]
+pezzo = ["spindle", "base_link"]

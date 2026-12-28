@@ -1,0 +1,1 @@
+{"kind":"detectLanguage","input":{"args":["R1=10\nCYCLE81(10,0,2,-5)"]},"output":{"language":"siemens","flavor":"generic","reason":"cicli CYCLE, parametri R o frame Siemens"}}

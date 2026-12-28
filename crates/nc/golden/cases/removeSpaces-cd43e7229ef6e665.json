@@ -1,0 +1,1 @@
+{"kind":"removeSpaces","input":{"args":[["G1 X10 Y5 (non toccare questo)"]]},"output":["G1X10Y5(non toccare questo)"]}

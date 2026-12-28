@@ -1,0 +1,1 @@
+{"kind":"removeComments","input":{"args":[["G0 X0 (inizio)","(solo commento)","G1 X1 ; fine"]]},"output":["G0 X0","G1 X1"]}

@@ -1,0 +1,46 @@
+# Macchina ToolMotion generica: collegamento assi CNC ↔ giunti dell'URDF. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro 5 assi · A/C · cambio a braccio · 3D"
+descrizione = "5 assi a montante mobile con tavola basculante A/C, magazzino a 20 bicchieri e braccio di scambio a doppia pinza. Modello generico."
+controllo = "Heidenhain TNC"
+struttura = "vertical"
+urdf = "fresa_5assi_ac_braccio.urdf"
+
+[riferimenti]
+naso = "spindle_nose"
+pezzo = "table_top"
+
+# Quota macchina = segno × giunto (mm). +1 mm porta il naso di +1 mm rispetto al pezzo.
+[assi]
+X = { giunto = "x_axis", segno = 1, rapido = 30000 }
+Y = { giunto = "y_axis", segno = 1, rapido = 30000 }
+Z = { giunto = "z_axis", segno = 1, rapido = 30000 }
+A = { giunto = "a_axis", segno = 1 }
+C = { giunto = "c_axis", segno = 1 }
+
+[mandrino]
+giri_max = 18000
+potenza = 15
+cono = "HSK-A63"
+
+[cambio_utensile]
+tasche = 20
+tempo = 5
+
+[cambio_utensile.magazzino]
+giunto = "magazine_index"
+posto = "magazine_pocket"
+cambio = { X = -350, Y = 0, Z = 0 }
+sfilo = 45
+braccio = { giro = "arm_swing", sfilo = "arm_lift", aggancio = 90, bicchiere = "pot_tilt", ribaltamento = 90 }
+utensili = "magazine_tools"
+
+[tavola]
+x = 400
+y = 400
+carico = 150
+
+[collisioni]
+utensile = ["spindle_head"]
+pezzo = ["cradle", "platter", "base_link", "enclosure"]

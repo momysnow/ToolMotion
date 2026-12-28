@@ -1,0 +1,30 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Portale 5 assi · testa a forcella A/C"
+descrizione = "Portale per stampi con testa a forcella: perno A 180 mm sopra il naso. Modello generico."
+controllo = "Heidenhain TNC"
+struttura = "gantry"
+g54 = [1000, 600, -550]
+
+[assi]
+X = { min = 0, max = 2000, rapido = 30000 }
+Y = { min = 0, max = 1200, rapido = 30000 }
+Z = { min = -700, max = 0, rapido = 20000 }
+A = { min = -105, max = 105, rapido = 5400, centro = [0, 0, 180], su = "testa" }
+C = { min = -270, max = 270, rapido = 7200, centro = [0, 0, 0], su = "testa" }
+
+[mandrino]
+giri_min = 50
+giri_max = 24000
+potenza = 30
+cono = "HSK-A63"
+
+[cambio_utensile]
+tasche = 30
+tempo = 7
+
+[tavola]
+x = 2200
+y = 1300
+carico = 6000

@@ -1,0 +1,1 @@
+{"kind":"machineAxes","input":{"args":[{"table":[],"head":[{"name":"A","k":0,"center":[0,0,150]},{"name":"C","k":2,"center":[0,0,0]}]},[1,2,3],[0,0,0],50,true,[-100,50,-400]]},"output":[-99,52,-347]}

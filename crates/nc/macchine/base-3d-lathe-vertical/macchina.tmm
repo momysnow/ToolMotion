@@ -1,0 +1,45 @@
+# Macchina ToolMotion generica: collegamento assi CNC ↔ giunti dell'URDF. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+tipo = "tornio"
+nome = "Tornio verticale 2 assi · 3D"
+descrizione = "Montante singolo con traversa, piattaforma Ø800 a 4 griffe (presa da Ø500), slittone verticale. Modello generico."
+controllo = "Fanuc"
+struttura = "lathe-vertical"
+urdf = "tornio_verticale.urdf"
+
+# naso: la punta dell'utensile sullo slittone. pezzo: la faccia delle griffe sull'asse della piattaforma, lo zero pezzo
+# proposto. La traversa (w_axis) resta ferma a 0: la punta arriva fino a 20 mm sopra le griffe.
+[riferimenti]
+naso = "tool_tip"
+pezzo = "jaw_face"
+
+# Quota macchina = segno × giunto (mm; la X è sul raggio). +X allontana la punta dall'asse della piattaforma, +Z la
+# alza dalle griffe.
+[assi]
+X = { giunto = "x_axis", segno = 1 }
+Z = { giunto = "z_axis", segno = 1 }
+
+[mandrino]
+giunto = "spindle"
+giri_max = 450
+potenza = 30
+
+# Slittone con cambio utensile automatico: 12 posti nel magazzino, uno sullo slittone. attacco_assiale: il centro della
+# sede in fondo allo slittone, dove finiscono steli e bareni.
+[torretta]
+posizioni = 12
+tempo = 6
+attacco_assiale = "axial_mount"
+
+# Autocentrante: l'app nasconde le griffe del modello (corpo «jaws») e disegna le sue, chiuse sul diametro di presa
+# del setup. altezza: dalla faccia dell'autocentrante a quella delle griffe.
+[autocentrante]
+griffe = "jaws"
+numero = 4
+diametro = 800
+altezza = 100
+
+[collisioni]
+utensile = ["z_ram", "x_saddle"]
+pezzo = ["table", "base_link"]

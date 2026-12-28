@@ -1,0 +1,46 @@
+# Macchina ToolMotion generica: collegamento assi CNC ↔ giunti dell'URDF. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro orizzontale 4 assi · pallet B · 3D"
+descrizione = "Orizzontale a T: montante X, testa Y, slitta pallet Z, pallet B 500 con cubo, magazzino a disco 24 posti. Modello generico."
+controllo = "Fanuc"
+struttura = "horizontal"
+urdf = "fresa_orizzontale_4assi_b.urdf"
+
+[riferimenti]
+naso = "spindle_nose"
+# Su un'orizzontale si lavora sulla faccia del cubo, non sul piano del pallet.
+pezzo = "cube_face"
+
+# Quota macchina = segno × giunto (mm). +1 mm porta il naso di +1 mm rispetto al pezzo.
+[assi]
+X = { giunto = "x_axis", segno = 1, rapido = 48000 }
+Y = { giunto = "y_axis", segno = 1, rapido = 48000 }
+Z = { giunto = "z_axis", segno = 1, rapido = 48000 }
+B = { giunto = "b_axis", segno = 1 }
+
+[mandrino]
+giri_max = 12000
+potenza = 18
+cono = "BT40"
+
+[cambio_utensile]
+tasche = 24
+tempo = 5
+
+[cambio_utensile.magazzino]
+giunto = "magazine_index"
+posto = "magazine_pocket"
+cambio = { Y = 500, Z = 0 }
+sfilo = 110
+slitta = { giunto = "magazine_slide", corsa = 110, assiale = true }
+utensili = "magazine_tools"
+
+[tavola]
+x = 500
+y = 500
+carico = 400
+
+[collisioni]
+utensile = ["spindle_head"]
+pezzo = ["pallet", "z_slide", "base_link"]

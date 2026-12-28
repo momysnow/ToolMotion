@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=ToolMotion
+Comment=CNC program editor and simulator
+Comment[it]=Editor e simulatore di programmi CNC
+Comment[de]=Editor und Simulator für CNC-Programme
+Comment[fr]=Éditeur et simulateur de programmes CNC
+Comment[es]=Editor y simulador de programas CNC
+Comment[pt]=Editor e simulador de programas CNC
+Comment[zh_CN]=数控程序编辑与仿真
+Exec=toolmotion
+Icon=toolmotion
+Terminal=false
+Categories=Engineering;Science;
+Keywords=CNC;NC;G-code;CAM;milling;turning;
+StartupWMClass=toolmotion

@@ -1,0 +1,28 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Pantografo 3 assi"
+descrizione = "Pantografo per legno, plastica e alluminio. Modello generico."
+controllo = "Generico ISO"
+struttura = "router"
+g54 = [1250, 650, -200]
+
+[assi]
+X = { min = 0, max = 2500, rapido = 60000 }
+Y = { min = 0, max = 1300, rapido = 60000 }
+Z = { min = -250, max = 0, rapido = 20000 }
+
+[mandrino]
+giri_min = 6000
+giri_max = 24000
+potenza = 9
+cono = "ER (pantografo)"
+
+[cambio_utensile]
+tasche = 8
+tempo = 8
+
+[tavola]
+x = 2500
+y = 1300
+carico = 300

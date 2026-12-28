@@ -1,0 +1,54 @@
+# Macchina ToolMotion generica: collegamento assi CNC ↔ giunti dell'URDF. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+tipo = "tornio"
+nome = "Tornio piano 2 assi · 3D"
+descrizione = "Bancale piano con due guide prismatiche, altezza punte 230 mm, autocentrante Ø250, torretta a 4 posizioni e contropunta. Modello generico."
+controllo = "Fanuc"
+struttura = "lathe-flat"
+urdf = "tornio_piano.urdf"
+
+# naso: la punta dell'utensile in posizione di lavoro, 10 mm oltre la torretta verso il mandrino e 25 mm oltre i
+# portautensile verso l'asse. pezzo: un corpo che
+# gira con il mandrino, con l'origine sul suo asse (qui la faccia delle griffe, 50 mm fuori dall'autocentrante): è lo
+# zero pezzo proposto.
+[riferimenti]
+naso = "tool_tip"
+pezzo = "spindle_face"
+
+# Quota macchina = segno × giunto (mm; la X è sul raggio). +X allontana la punta dall'asse del mandrino, +Z
+# dall'autocentrante. Lo zero di Z (il riferimento di G28) è a fine corsa, lontano dal mandrino.
+[assi]
+X = { giunto = "x_axis", segno = -1 }
+Z = { giunto = "z_axis", segno = 1 }
+
+[mandrino]
+giunto = "spindle"
+giri_max = 4000
+potenza = 11
+
+# attacco_assiale: il fianco della torretta verso l'asse del mandrino, dove il programma disegna il blocco che tiene
+# bareni e punte (l'utensile assiale passa 35 mm davanti a quel fianco).
+[torretta]
+posizioni = 4
+tempo = 1.5
+attacco_assiale = "axial_mount"
+giunto = "toolpost_index"
+
+# Contropunta: si mette in presa dal setup, con la punta del centro sulla faccia libera della barra.
+[contropunta]
+giunto = "tailstock"
+canotto = "quill"
+punta = "quill_tip"
+
+# Autocentrante: l'app nasconde le griffe del modello (corpo «jaws») e disegna le sue, chiuse sul diametro di presa
+# del setup. altezza: dalla faccia dell'autocentrante a quella delle griffe.
+[autocentrante]
+griffe = "jaws"
+numero = 3
+diametro = 250
+altezza = 50
+
+[collisioni]
+utensile = ["toolpost", "x_slide", "z_carriage"]
+pezzo = ["spindle", "tailstock", "quill", "base_link", "enclosure"]

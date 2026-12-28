@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<!-- Tornio a bancale inclinato 45°, torretta a disco 12 stazioni, asse C, solo assi. Modello generico, generato da genera_macchine.py con SolidCraft. -->
+<!-- Unita SI (m, rad, kg, N). Tutti i giunti a 0 = home. Masse e inerzie STIMATE (corpi pieni x 7200 kg/m3). -->
+<!-- Frame mondo = frame del progetto: Z in alto, fronte macchina verso -Y, X a destra. -->
+<robot name="tornio_inclinato_asse_c">
+  <link name="world"/>
+  <joint name="world_fixed" type="fixed"><parent link="world"/><child link="base_link"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
+  <link name="base_link">
+    <inertial><origin xyz="0.021591 0.311137 0.593765" rpy="0 0 0"/><mass value="18068.851"/>
+      <inertia ixx="4475.2" ixy="-272.82" ixz="473.3" iyy="8869.9" iyz="-657.91" izz="8935.4"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_0.stl"/></geometry><material name="base_link_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_1.stl"/></geometry><material name="base_link_1"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_2.stl"/></geometry><material name="base_link_2"><color rgba="0.541 0.573 0.612 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_3.stl"/></geometry><material name="base_link_3"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_4.stl"/></geometry><material name="base_link_4"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_5.stl"/></geometry><material name="base_link_5"><color rgba="0.302 0.337 0.38 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_6.stl"/></geometry><material name="base_link_6"><color rgba="0.451 0.482 0.525 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_7.stl"/></geometry><material name="base_link_7"><color rgba="0.784 0.196 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_8.stl"/></geometry><material name="base_link_8"><color rgba="0.702 0.725 0.753 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_9.stl"/></geometry><material name="base_link_9"><color rgba="0.635 0.659 0.686 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/base_link_10.stl"/></geometry><material name="base_link_10"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+  </link>
+  <link name="spindle">
+    <inertial><origin xyz="-0.058701 -0.000000 -0.000000" rpy="0 0 0"/><mass value="54.590"/>
+      <inertia ixx="0.37907" ixy="2.8463e-09" ixz="7.7921e-08" iyy="3.1628" iyz="5.3226e-09" izz="3.1628"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_0.stl"/></geometry><material name="spindle_0"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_1.stl"/></geometry><material name="spindle_1"><color rgba="0.635 0.659 0.686 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/spindle_2.stl"/></geometry><material name="spindle_2"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+  </link>
+  <link name="jaws">
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/jaws_0.stl"/></geometry><material name="jaws_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+  </link>
+  <!-- Griffe: ToolMotion le nasconde quando disegna le sue, chiuse sul diametro di presa del setup -->
+  <joint name="jaws_fixed" type="fixed"><parent link="spindle"/><child link="jaws"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/></joint>
+  <link name="z_carriage">
+    <inertial><origin xyz="0.400000 0.432913 1.277672" rpy="0 0 0"/><mass value="161.954"/>
+      <inertia ixx="7.6751" ixy="-2.1646e-09" ixz="-2.7485e-09" iyy="5.7121" iyz="-3.5872" izz="5.1291"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_carriage_0.stl"/></geometry><material name="z_carriage_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_carriage_1.stl"/></geometry><material name="z_carriage_1"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_carriage_2.stl"/></geometry><material name="z_carriage_2"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_carriage_3.stl"/></geometry><material name="z_carriage_3"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_carriage_4.stl"/></geometry><material name="z_carriage_4"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_carriage_5.stl"/></geometry><material name="z_carriage_5"><color rgba="0.784 0.196 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/z_carriage_6.stl"/></geometry><material name="z_carriage_6"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+  </link>
+  <link name="x_slide">
+    <inertial><origin xyz="0.399435 0.273236 1.447705" rpy="0 0 0"/><mass value="228.801"/>
+      <inertia ixx="3.2824" ixy="-0.0031438" ixz="0.0031438" iyy="4.4672" iyz="0.20484" izz="4.4672"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_slide_0.stl"/></geometry><material name="x_slide_0"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_slide_1.stl"/></geometry><material name="x_slide_1"><color rgba="0.169 0.184 0.212 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_slide_2.stl"/></geometry><material name="x_slide_2"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_slide_3.stl"/></geometry><material name="x_slide_3"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_slide_4.stl"/></geometry><material name="x_slide_4"><color rgba="0.133 0.149 0.169 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_slide_5.stl"/></geometry><material name="x_slide_5"><color rgba="0.396 0.439 0.49 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_slide_6.stl"/></geometry><material name="x_slide_6"><color rgba="0.302 0.337 0.38 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/x_slide_7.stl"/></geometry><material name="x_slide_7"><color rgba="0.373 0.498 0.651 1.0"/></material></visual>
+  </link>
+  <link name="turret">
+    <inertial><origin xyz="-0.038895 0.000000 0.000000" rpy="0 0 0"/><mass value="74.170"/>
+      <inertia ixx="1.6885" ixy="-7.6918e-10" ixz="-2.409e-09" iyy="0.8921" iyz="-6.2634e-08" izz="0.8921"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/turret_0.stl"/></geometry><material name="turret_0"><color rgba="0.635 0.659 0.686 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/turret_1.stl"/></geometry><material name="turret_1"><color rgba="0.227 0.247 0.275 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/turret_2.stl"/></geometry><material name="turret_2"><color rgba="0.702 0.627 0.471 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/turret_3.stl"/></geometry><material name="turret_3"><color rgba="0.788 0.808 0.831 1.0"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="meshes/colori/turret_4.stl"/></geometry><material name="turret_4"><color rgba="0.302 0.337 0.38 1.0"/></material></visual>
+  </link>
+  <!-- Torretta: 30° per stazione -->
+  <joint name="turret_index" type="continuous"><parent link="x_slide"/><child link="turret"/>
+    <origin xyz="0.215000 0.305470 1.415470" rpy="0 0 0"/><axis xyz="1 0 0"/><limit effort="200" velocity="3.5"/></joint>
+  <!-- X: slitta sul piano a 45°, +q avvicina l'utensile all'asse. Raggio = 200 - q mm -->
+  <joint name="x_axis" type="prismatic"><parent link="z_carriage"/><child link="x_slide"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="0 -0.707107 -0.707107"/><limit lower="-0.1" upper="0.22" effort="12000" velocity="0.4"/></joint>
+  <!-- Z: carro, +q allontana l'utensile dal mandrino. Z = +q -->
+  <joint name="z_axis" type="prismatic"><parent link="base_link"/><child link="z_carriage"/>
+    <origin xyz="0.000000 0.000000 0.000000" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="-0.38" upper="0.2" effort="15000" velocity="0.4"/></joint>
+  <!-- Mandrino / asse C -->
+  <joint name="c_axis" type="continuous"><parent link="base_link"/><child link="spindle"/>
+    <origin xyz="-0.520000 0.000000 1.110000" rpy="0 0 0"/><axis xyz="1 0 0"/><limit effort="300" velocity="420"/></joint>
+  <!-- Punta dell'utensile esterno in lavoro: a 200 mm dall'asse in home -->
+  <link name="tool_tip"/>
+  <joint name="tool_tip_fixed" type="fixed"><parent link="x_slide"/><child link="tool_tip"/><origin xyz="0.060000 0.141421 1.251421" rpy="0 0 0"/></joint>
+  <!-- Attacco assiale: il centro della faccia dove si fissa il blocco di bareni e punte -->
+  <link name="axial_mount"/>
+  <joint name="axial_mount_fixed" type="fixed"><parent link="x_slide"/><child link="axial_mount"/><origin xyz="0.100000 0.178191 1.288191" rpy="0 0 0"/></joint>
+  <!-- Faccia dell'autocentrante sull'asse mandrino -->
+  <link name="spindle_face"/>
+  <joint name="spindle_face_fixed" type="fixed"><parent link="spindle"/><child link="spindle_face"/><origin xyz="0.175000 0.000000 0.000000" rpy="0 0 0"/></joint>
+</robot>

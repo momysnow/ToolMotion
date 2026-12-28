@@ -1,0 +1,28 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro verticale 3 assi · medio"
+descrizione = "Modello generico. Copialo nelle tue macchine e imposta corse e dati reali."
+controllo = "Heidenhain TNC"
+struttura = "vertical"
+g54 = [0, 0, -420]
+
+[assi]
+X = { min = -500, max = 500, rapido = 40000 }
+Y = { min = -300, max = 300, rapido = 40000 }
+Z = { min = -600, max = 0, rapido = 36000 }
+
+[mandrino]
+giri_min = 50
+giri_max = 15000
+potenza = 22
+cono = "SK40"
+
+[cambio_utensile]
+tasche = 30
+tempo = 3
+
+[tavola]
+x = 1200
+y = 600
+carico = 1000

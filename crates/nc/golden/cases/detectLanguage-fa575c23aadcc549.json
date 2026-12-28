@@ -1,0 +1,1 @@
+{"kind":"detectLanguage","input":{"args":["%A G71 *\nN10 G00 X0 *\nN20 G01 X1 *\nN30 M30 *\nN40 *"]},"output":{"language":"heidenhain-iso","flavor":"generic","reason":"blocchi terminati da *"}}

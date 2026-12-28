@@ -1,0 +1,8 @@
+# Fine riga LF anche su Windows: i test leggono i file di testo con "\n". Il codice di terzi resta com'è.
+* text=auto eol=lf
+third_party/** -text
+*.stl binary
+*.mesh binary
+*.png binary
+*.ico binary
+*.icns binary

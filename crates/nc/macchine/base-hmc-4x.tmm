@@ -1,0 +1,29 @@
+# Macchina di base di ToolMotion, senza modello: corse, rapidi e centri scritti qui. Unità: mm, gradi, mm/min.
+formato = "toolmotion-macchina"
+versione = 1
+nome = "Centro orizzontale 4 assi · pallet B"
+descrizione = "Pallet girevole B. Modello generico."
+controllo = "Fanuc"
+struttura = "horizontal"
+g54 = [0, 300, -400]
+
+[assi]
+X = { min = -315, max = 315, rapido = 50000 }
+Y = { min = 0, max = 630, rapido = 50000 }
+Z = { min = -600, max = 0, rapido = 50000 }
+B = { min = 0, max = 360, rapido = 18000, continuo = true, centro = [0, 0, 0], su = "tavola" }
+
+[mandrino]
+giri_min = 50
+giri_max = 12000
+potenza = 26
+cono = "BT40"
+
+[cambio_utensile]
+tasche = 60
+tempo = 3
+
+[tavola]
+x = 500
+y = 500
+carico = 500

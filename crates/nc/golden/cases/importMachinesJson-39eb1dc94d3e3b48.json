@@ -1,0 +1,1 @@
+{"kind":"importMachinesJson","input":{"args":["{\"format\":\"x\",\"version\":1,\"machines\":[]}","l"]},"output":{"throws":"File non riconosciuto: serve un export macchine (.json)"}}
