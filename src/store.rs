@@ -23,7 +23,11 @@ pub fn data_dir() -> PathBuf {
 
 /// La cartella di una macchina con modello: quelle di base stanno con il programma, le importate nei dati dell'app.
 pub fn machine_dir(package: &str) -> PathBuf {
-    if tm_nc::machines::is_base_package(package) { base_machines_dir().join(package) } else { data_dir().join("machines").join(package) }
+    if tm_nc::machines::is_base_package(package) { base_machines_dir().join(package) } else {
+        let own = data_dir().join("machines").join(package);
+        // Nei dati dell'app c'è una cartella anche per le macchine dei plugin, con la sola miniatura.
+        if own.join(tm_nc::package::MACHINE_FILE).is_file() { own } else { crate::plugins::machine_dir(&crate::plugins::dir(), package).unwrap_or(own) }
+    }
 }
 
 /// Le macchine di base con modello: nel pacchetto macOS in `Contents/Resources/macchine`, su Windows e Linux nella

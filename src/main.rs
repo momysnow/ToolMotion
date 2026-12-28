@@ -33,6 +33,7 @@ mod stock_gpu;
 mod native_menu;
 mod report;
 mod scene;
+mod plugins;
 mod session;
 mod settings;
 mod sidebar;
@@ -313,6 +314,13 @@ impl App {
                 app.open_diff(lines.join("\n"), tk!("Versione all’apertura").into());
                 if w.contains("fold") { app.diff.as_mut().unwrap().0.set_fold(true); }
             }
+            // `plugin:<cartella>:<file>`: gli utensili del file importati con quel plugin nella prima libreria. Solo per le prove: nell'app un plugin parte
+            // soltanto se lo sceglie l'utente.
+            Ok(w) if cfg!(debug_assertions) && w.starts_with("plugin:") => if let Some((id, file)) = w[7..].split_once(':') {
+                app.open_tools(None);
+                let dest = app.s.tools.libraries[0].id.clone();
+                app.import_with_plugin(plugins::load(&plugins::dir().join(id)), std::path::Path::new(file), dest);
+            },
             Ok("tools-program") => app.open_tools(Some(0)),
             // `tools:<id>` e `tool-editor:<id>`: la libreria o l'editor su un utensile di base.
             Ok(w) if w.starts_with("tools:") => app.push_window(windows::Win::Tools(Box::new(tools_window::Tools::on_base(&w[6..])))),
@@ -463,6 +471,8 @@ impl App {
                 }
             }
             Action::ImportToolsJson => self.import_tools_json(),
+            Action::ImportToolsPlugin(id, dest) => self.import_tools_plugin(&id, dest),
+            Action::PluginsFolder => if let Err(e) = plugins::open_dir() { self.s.toast(trf!("Cartella dei plugin: {}", e), ToastKind::Warning) },
             Action::Command(id) => {
                 if let Some(f) = self.focus.take() { self.ctx.memory_mut(|m| m.request_focus(f)); }
                 // Al prossimo fotogramma, come dal menu di sistema: qui l'editor ha già letto i suoi eventi, e Copia o Incolla andrebbero persi.

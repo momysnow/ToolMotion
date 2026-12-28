@@ -11,7 +11,7 @@ use tm_nc::i18n::tr;
 use tm_nc::js;
 use tm_nc::tools::{
     BASE_HOLDERS, BASE_LATHE_ID, BASE_LIBRARY_ID, BASE_TOOLS, COOLANTS, HOLDER_TYPES, Tool, ToolLibrary, base_libraries, copy_tool, cutting_metrics,
-    default_holder_for, export_library, holder_by_id, import_library_json, is_base_tool, is_undercut, new_tool, next_tool_number, tool_types,
+    add_plugin_tools, default_holder_for, export_library, holder_by_id, import_library_json, is_base_tool, is_undercut, new_tool, next_tool_number, tool_types,
     tool_name, type_label, validate_tool,
 };
 use tm_nc::gcode::describe_tool;
@@ -404,6 +404,31 @@ impl App {
         self.lib_nav.get_or_insert_default().notice = Some(notice);
     }
 
+    pub fn import_tools_plugin(&mut self, id: &str, dest: String) {
+        let plugin = crate::plugins::load(&crate::plugins::dir().join(id));
+        let file = match &plugin {
+            Ok(p) => rfd::FileDialog::new().set_title(trf!("Importa utensili · {}", p.name)).add_filter(&p.name, &p.extensions).pick_file(),
+            Err(_) => Some(Default::default()),
+        };
+        if let Some(file) = file { self.import_with_plugin(plugin, &file, dest); }
+    }
+    pub fn import_with_plugin(&mut self, plugin: Result<crate::plugins::Plugin, String>, file: &std::path::Path, dest: String) {
+        let first = self.s.tools.tools.len();
+        let read = plugin.and_then(|p| crate::plugins::run(&p, file)).and_then(|text| add_plugin_tools(&text, &self.s.tools, &dest));
+        let notice = match read {
+            Ok((data, warnings)) => {
+                let (added, lib) = (data.tools.len() - first, lib_name(&data.libraries, &dest));
+                let selected = data.tools.get(first).map(|t| Sel::Lib(t.id.clone()));
+                self.persist_tools(data);
+                self.lib_nav = Some(Nav { view: Some(dest), selected: Some(selected), notice: None });
+                let more = if warnings.len() > 1 { trf!(" (e altri {} avvisi)", warnings.len() - 1) } else { String::new() };
+                trf!("{} in {}. {}", if added == 1 { trf!("{} utensile importato", 1) } else { trf!("{} utensili importati", added) }, tr(&lib), format!("{}{more}", warnings.first().map_or("", String::as_str)))
+            }
+            Err(e) => trf!("Niente importato: {}", e),
+        };
+        self.lib_nav.get_or_insert_default().notice = Some(notice);
+    }
+
     fn export_tools(&mut self, lib: &ToolLibrary) -> String {
         let dialog = rfd::FileDialog::new().set_file_name(format!("{}.json", lib.name)).add_filter("JSON", &["json"]);
         let Some(path) = dialog.save_file() else { return String::new() };
@@ -539,9 +564,12 @@ impl App {
             } else {
                 let r = icon(ui, &mut x, "imp", tr("Importa…"), "import", true);
                 if r.clicked() {
-                    let items = vec![
-                        Item::detailed(tr("Libreria ToolMotion (.json)…"), tr("Esportata da questa finestra"), Some("doc"), Action::ImportToolsJson),
-                    ];
+                    let mut items = vec![Item::detailed(tr("Libreria ToolMotion (.json)…"), tr("Esportata da questa finestra"), Some("doc"), Action::ImportToolsJson)];
+                    items.extend(crate::plugins::list(&crate::plugins::dir()).into_iter().map(|(id, p)| {
+                        let (label, detail) = match p { Ok(p) => (format!("{}…", p.name), p.description), Err(_) => (id.clone(), tr("Plugin da sistemare: sceglilo per sapere perché").into()) };
+                        Item::detailed(label, detail, Some("import"), Action::ImportToolsPlugin(id, target_lib.clone()))
+                    }));
+                    items.extend([Item::Sep, Item::detailed(tr("Cartella dei plugin"), tr("Metti qui i plugin per altri formati"), Some("folder"), Action::PluginsFolder)]);
                     acts.push(ToolsAct::Menu(Menu::down(r.rect, items, 300.0)));
                 }
                 if icon(ui, &mut x, "new", tr("Nuovo utensile"), "plus", true).clicked()

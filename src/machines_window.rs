@@ -5,6 +5,7 @@ use std::collections::HashMap;
 use egui::{Align2, Color32, Context, Id, Rect, Sense, Stroke, TextureHandle, pos2, vec2};
 use serde_json::Value;
 use tm_nc::i18n::tr;
+use crate::plugins::is_library;
 use tm_nc::js;
 use tm_nc::machine_svg::machine_svg;
 use tm_nc::machines::{
@@ -121,7 +122,7 @@ fn machine_picture(ctx: &Context, pictures: &Pictures, m: &Machine, key: &(Strin
     // miniatura vecchia non copre il modello nuovo.
     let file = dir.join(format!("{kind}-{}-{PICTURE_LOOK}.png", env!("CARGO_PKG_VERSION")));
     let art = |size: [usize; 2], rgba: &[u8]| Art { tex: ctx.load_texture(format!("machine-pic-{}-{}", m.id, pal.dark), egui::ColorImage::from_rgba_unmultiplied(size, rgba), egui::TextureOptions::LINEAR), texts: vec![] };
-    if !older_than_model(&file, &dir) && let Ok(img) = image::open(&file) {
+    if !older_than_model(&file, &crate::store::machine_dir(m.package.as_deref()?)) && let Ok(img) = image::open(&file) {
         let img = img.to_rgba8();
         return Some(Some(art([img.width() as usize, img.height() as usize], img.as_raw())));
     }
@@ -193,11 +194,16 @@ impl App {
 
     fn target_machine_lib(&self, view: &str) -> String {
         let libs = &self.s.machines.libraries;
-        libs.iter().find(|l| l.id == view).or(libs.first()).map_or_else(|| "my-machines".into(), |l| l.id.clone())
+        let own = |l: &&Library| !is_library(&l.id);
+        libs.iter().filter(own).find(|l| l.id == view).or(libs.iter().find(own)).map_or_else(|| "my-machines".into(), |l| l.id.clone())
     }
 
     /// `saveMachine`: revisione +1; se è la macchina del setup la si aggiorna senza avvisi.
-    fn save_machine(&mut self, m: Machine) {
+    fn save_machine(&mut self, mut m: Machine) {
+        // La copia di una macchina di un plugin prende anche il modello: tolto il plugin resta intera.
+        if let Some(from) = m.package.as_deref().and_then(|p| crate::plugins::machine_dir(&crate::plugins::dir(), p).filter(|from| *from == crate::store::machine_dir(p))) {
+            match import_folder(&from) { Ok(copy) => m.package = copy.package, Err(e) => self.s.toast(e, crate::session::ToastKind::Warning) }
+        }
         let mut data = self.s.machines.clone();
         let saved = match data.machines.iter_mut().find(|x| x.id == m.id) {
             Some(x) => { *x = Machine { revision: x.revision + 1, ..m }; x.clone() }
@@ -213,7 +219,7 @@ impl App {
     pub fn delete_machine_library(&mut self, id: &str) {
         let mut data = self.s.machines.clone();
         data.libraries.retain(|l| l.id != id);
-        if data.libraries.is_empty() {
+        if data.libraries.iter().all(|l| is_library(&l.id)) {
             data.libraries.push(Library { id: "my-machines".into(), name: tk!("Le mie macchine").into() });
         }
         self.s.save_machines(data);
@@ -239,8 +245,9 @@ impl App {
         let active = self.s.setup.machine_id.clone();
         let all: Vec<&Machine> = BASE_MACHINES.iter().chain(&user.machines).collect();
         let sel = w.selected.as_ref().and_then(|s| all.iter().find(|m| m.id == *s)).map(|m| (*m).clone());
-        let base = sel.as_ref().is_some_and(|m| is_base_machine(&m.id));
-        let user_lib = user.libraries.iter().find(|l| l.id == w.view).cloned();
+        let fixed = |m: &Machine| is_base_machine(&m.id) || is_library(&m.library_id);
+        let base = sel.as_ref().is_some_and(fixed);
+        let user_lib = user.libraries.iter().find(|l| l.id == w.view && !is_library(&l.id)).cloned();
         let is_base_view = BASE_MACHINE_LIBRARIES.iter().any(|l| l.0 == w.view);
         let target = self.target_machine_lib(&w.view);
         let q = w.search.trim().to_lowercase();
@@ -272,7 +279,7 @@ impl App {
             lib_sec(ui, pal, side, &mut y, false, tr("Le mie macchine"), None);
             if mini_plus(ui, cx, side, y, id.with("new-lib")) { acts.push(Act::NewLibrary); }
             for l in &user.libraries {
-                if lib_nav_item(ui, cx, side, id, &mut y, &l.id, w.view == l.id, tr(&l.name), count(&l.id), "folder") { w.view = l.id.clone(); }
+                if lib_nav_item(ui, cx, side, id, &mut y, &l.id, w.view == l.id, tr(&l.name), count(&l.id), if is_library(&l.id) { "lock" } else { "folder" }) { w.view = l.id.clone(); }
             }
             if let Some(lib) = &user_lib {
                 let fy = side.bottom() - 10.0 - 17.0;
@@ -357,7 +364,7 @@ impl App {
                     }
                     if resp.clicked() { w.selected = Some(mc.id.clone()); }
                     if resp.double_clicked() {
-                        acts.push(if is_base_machine(&mc.id) { Act::Edit(copy_machine(mc, &target), tr("Copia macchina")) } else { Act::Edit((*mc).clone(), tr("Modifica macchina")) });
+                        acts.push(if fixed(mc) { Act::Edit(copy_machine(mc, &target), tr("Copia macchina")) } else { Act::Edit((*mc).clone(), tr("Modifica macchina")) });
                     }
                 }
                 let n_rows = rows.len().div_ceil(cols);
@@ -389,7 +396,7 @@ impl App {
 
             let foot = foot.unwrap();
             let (clicked, right) = forms::foot_buttons(ui, cx, foot, id, &[(tr("Chiudi"), Btn::Plain, true), (tr("Usa nel setup"), Btn::Primary, sel.is_some())]);
-            let status = if w.notice.is_empty() { trf!("{} di base · {} personali", BASE_MACHINES.len(), user.machines.len()) } else { w.notice.clone() };
+            let status = if w.notice.is_empty() { trf!("{} di base · {} personali", BASE_MACHINES.len(), user.machines.iter().filter(|m| !is_library(&m.library_id)).count()) } else { w.notice.clone() };
             forms::foot_status(ui, pal, foot, right, &status, false);
             match clicked {
                 Some(0) => close = true,
@@ -455,7 +462,7 @@ impl App {
     pub fn machine_editor_ui(&mut self, ctx: &Context, cx: &Cx, id: Id, top: bool, e: &mut MachineEditor) -> bool {
         let pal = cx.pal;
         let gpu = self.view.gpu;
-        let libraries: Vec<(String, String)> = self.s.machines.libraries.iter().map(|l| (l.id.clone(), l.name.clone())).collect();
+        let libraries: Vec<(String, String)> = self.s.machines.libraries.iter().filter(|l| !is_library(&l.id)).map(|l| (l.id.clone(), l.name.clone())).collect();
         let m = Modal { title: e.title, subtitle: None, width: 1180.0, height: 780.0, foot: true, side: None };
         let mut answer = None;
         let closed = forms::modal(ctx, cx, id, top, &m, |ui, body, foot| {

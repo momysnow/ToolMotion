@@ -43,6 +43,10 @@ drilling.
 Eighteen built-in machines, both mills and lathes, eight of them with a full 3D model. More can be imported from a folder
 ([format](FORMATO_MACCHINA.md), in Italian).
 
+Plugins add machines, or tool imports from other formats: a plugin is a folder with a manifest and, for imports, a program
+in any language ([format](FORMATO_PLUGIN.md), in Italian; [example](esempi/plugin-csv)). That program runs with your
+permissions: install only plugins you trust.
+
 | Machine library | Vertical lathe |
 |---|---|
 | ![Machine library with the 3D preview and axis travels](docs/media/macchine.webp) | ![Vertical lathe machining a flange](docs/media/tornio-verticale.webp) |
@@ -112,6 +116,7 @@ distribution, then notarize). The `.deb` is made by the release workflow with `s
 - `packaging/`: the Windows installer and the Linux desktop entry.
 - `third_party/solidcraft/`: the parts of SolidCraft and solidcore used by the app, with their licenses.
 - `FORMATO_MACCHINA.md`: the machine folder format (URDF + `macchina.tmm` + `controllo.tmc`), in Italian.
+- `FORMATO_PLUGIN.md`, `esempi/plugin-csv/`: the plugin format, in Italian, and an example.
 
 ## Reporting problems
 

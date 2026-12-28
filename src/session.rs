@@ -1357,7 +1357,7 @@ impl Session {
         if let Err(e) = result { self.toast(trf!("Libreria utensili non salvata: {}", e), ToastKind::Warning); }
     }
     pub fn save_machines(&mut self, data: MachineLibraryData) {
-        let result = self.store.library_write("machines", &serde_json::to_value(&data).unwrap_or(Value::Null));
+        let result = self.store.library_write("machines", &serde_json::to_value(crate::plugins::without_machines(&data)).unwrap_or(Value::Null));
         self.machines = data;
         if let Err(e) = result { self.toast(trf!("Libreria macchine non salvata: {}", e), ToastKind::Warning); }
     }
@@ -1769,6 +1769,7 @@ fn load_libraries(store: &Store) -> (ToolLibraryData, MachineLibraryData) {
         let list = raw["machines"].as_array().into_iter().flatten().filter_map(|m| validate_machine(m).ok().map(current_machine)).filter(|m| libs.iter().any(|l| l.id == m.library_id)).collect();
         machines = MachineLibraryData { libraries: libs, machines: list };
     }
+    crate::plugins::add_machines(&crate::plugins::dir(), &mut machines);
     (tools, machines)
 }
 

@@ -492,6 +492,35 @@ pub fn import_library_json(text: &str, data: &ToolLibraryData) -> Result<Importe
     Ok(Imported { data: out, count })
 }
 
+/// Gli utensili scritti da un plugin aggiunti alla libreria `dest`: `{ "tools": […], "warnings": […] }`, con gli utensili come
+/// nell'export. Id e numero li dà l'app. Una misura che manca è un errore, non un valore predefinito; con un utensile
+/// sbagliato non se ne aggiunge nessuno. Restituisce la libreria e gli avvisi.
+pub fn add_plugin_tools(text: &str, data: &ToolLibraryData, dest: &str) -> Result<(ToolLibraryData, Vec<String>), String> {
+    let doc: Value = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| trf!("il plugin non ha scritto un JSON valido: {}", e))?;
+    let tools = doc["tools"].as_array().filter(|t| !t.is_empty()).ok_or(tr("il plugin non ha dato nessun utensile"))?;
+    if tools.len() > 5000 { return Err(tr("il plugin ha dato più di 5000 utensili").into()); }
+    let mut out = data.clone();
+    let mut number = 0;
+    for (i, t) in tools.iter().enumerate() {
+        let wrong = |e: &str| trf!("utensile {} «{}»: {}", i + 1, js::slice(t["name"].as_str().unwrap_or(""), 60), e);
+        // `validate_tool` darebbe loro un valore predefinito; la sporgenza conta per gli urti.
+        let kind = t["type"].as_str().unwrap_or("");
+        if !is_lathe_tool(kind) && t["stickout"].is_null() { return Err(wrong(tr("manca stickout"))); }
+        if matches!(kind, "drill" | "chamfer-mill") && t["tipAngle"].is_null() { return Err(wrong(tr("manca tipAngle"))); }
+        if !t["holderId"].is_null() && !BASE_HOLDERS.iter().any(|h| t["holderId"] == h.id) { return Err(wrong(tr("holderId sconosciuto"))); }
+        number += 1;
+        while data.tools.iter().any(|t| t.tool_number == number && t.library_id == dest) { number += 1; }
+        let mut v = t.clone();
+        let Some(o) = v.as_object_mut() else { return Err(trf!("utensile {}: non è un oggetto", i + 1)) };
+        for k in ["description", "vendor", "productId", "productUrl"] { o.entry(k).or_insert_with(|| "".into()); }
+        o.entry("holderId").or_insert_with(|| default_holder_for(kind, n(&t["shankDiameter"])).into());
+        for (k, x) in [("id", json!(js::uid())), ("libraryId", json!(dest)), ("revision", json!(0)), ("toolNumber", json!(number))] { o.insert(k.into(), x); }
+        for p in o.get_mut("presets").and_then(Value::as_array_mut).into_iter().flatten() { if p.is_object() { p["id"] = js::uid().into(); } }
+        out.tools.push(validate_tool(&v).map_err(|e| wrong(&e))?);
+    }
+    Ok((out, doc["warnings"].as_array().into_iter().flatten().filter_map(|w| w.as_str().map(String::from)).collect()))
+}
+
 // ---------------- Utensili del programma ----------------
 
 /// Utensile completo dedotto dal commento del programma (quando non è assegnato dalla libreria).
@@ -534,6 +563,32 @@ pub fn gauge_length(def: Option<&Tool>) -> f64 {
 mod tests {
     use super::*;
     use crate::gcode::describe_tool;
+
+    /// Gli utensili di un plugin prendono id e numero dalla libreria; una misura che manca ferma tutto.
+    #[test]
+    fn plugin_tools_join_the_library() {
+        let mut data = empty_tool_library_data();
+        data.tools.push(validate_tool(&new_tool(USER_LIBRARY_ID, 1.0, None, None)).unwrap());
+        let one = json!({ "id": "x", "name": "Fresa 8", "type": "end-mill", "diameter": 8, "cornerRadius": 0, "shankDiameter": 8, "cuttingLength": 20, "shoulderLength": 25,
+            "overallLength": 63, "flutes": 3, "stickout": 35, "presets": [{ "name": "Acciaio", "spindle": 4000, "feed": 600, "plungeFeed": 200, "coolant": "flood" }] });
+        let (after, warnings) = add_plugin_tools(&json!({ "tools": [one, one], "warnings": ["Controlla i dati"] }).to_string(), &data, USER_LIBRARY_ID).unwrap();
+        assert_eq!(after.tools.iter().map(|t| t.tool_number).collect::<Vec<_>>(), [1, 2, 3]);
+        assert!(after.tools[1].id != after.tools[2].id && after.tools[1].id != "x" && after.tools[1].diameter == 8.0 && after.tools[1].holder_id == "er16-sk40");
+        assert_eq!(warnings, ["Controlla i dati"]);
+        let mut bad = one.clone();
+        bad.as_object_mut().unwrap().remove("diameter");
+        assert!(add_plugin_tools(&json!({ "tools": [one, bad] }).to_string(), &data, USER_LIBRARY_ID).unwrap_err().starts_with("utensile 2 «Fresa 8»"));
+        for (k, x) in [("stickout", Value::Null), ("holderId", json!("boh")), ("type", json!("drill"))] {
+            let mut bad = one.clone();
+            bad[k] = x;
+            assert!(add_plugin_tools(&json!({ "tools": [bad] }).to_string(), &data, USER_LIBRARY_ID).is_err(), "{k}");
+        }
+        // Il massimo ammesso, senza far aspettare; e il BOM che certi programmi mettono davanti.
+        let t = std::time::Instant::now();
+        assert_eq!(add_plugin_tools(&format!("\u{feff}{}", json!({ "tools": vec![one; 5000] })), &data, USER_LIBRARY_ID).unwrap().0.tools[5000].tool_number, 5001);
+        assert!(t.elapsed().as_secs() < 10);
+        for t in ["", "[]", "{\"tools\":[]}", "{\"tools\":[1]}"] { assert!(add_plugin_tools(t, &data, USER_LIBRARY_ID).is_err(), "{t}"); }
+    }
 
     /// Libreria di base: ids diversi, numeri unici per libreria, almeno un utensile per ogni tipo.
     #[test]

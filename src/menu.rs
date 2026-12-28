@@ -27,6 +27,9 @@ pub enum Action {
     /// Voce di un menu a tendina (`App::select`).
     Pick(egui::Id, usize),
     ImportToolsJson,
+    /// Importa utensili con il plugin di quella cartella, nella libreria indicata.
+    ImportToolsPlugin(String, String),
+    PluginsFolder,
     /// Un comando della barra dei menu, con il suo id.
     Command(String),
 }

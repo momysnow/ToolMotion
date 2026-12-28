@@ -192,7 +192,8 @@ pub fn text_clip(painter: &Painter, pos: Pos2, align: Align2, text: &str, font: 
     if text_width(painter, text, font.clone()) <= max {
         return painter.text(pos, align, text, font, color);
     }
-    let mut cut: String = text.to_owned();
+    // Un carattere è più largo di un punto: oltre `max` caratteri non serve misurare.
+    let mut cut: String = text.chars().take(max as usize).collect();
     while !cut.is_empty() && text_width(painter, &format!("{cut}..."), font.clone()) > max {
         cut.pop();
     }

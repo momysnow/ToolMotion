@@ -1,0 +1,7 @@
+{
+  "format": "toolmotion-plugin",
+  "version": 1,
+  "name": "Tabella CSV",
+  "description": "nome;diametro;raggio;taglienti;tagliente;totale;giri;avanzamento",
+  "toolImport": { "extensions": ["csv"], "program": "importa" }
+}
